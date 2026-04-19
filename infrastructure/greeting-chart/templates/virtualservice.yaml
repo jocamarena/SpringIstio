@@ -1,0 +1,30 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: greeting-vs
+spec:
+  hosts:
+    - {{ .Values.istio.domain | quote }}
+  gateways:
+    - {{ .Values.istio.gateway.name }}
+  http:
+    - match:
+        - uri:
+            prefix: /greeting-service/
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: {{ .Values.greetingService.serviceName }}
+            port:
+              number: {{ .Values.greetingService.servicePort }}
+    - match:
+        - uri:
+            prefix: /greeting-rest-template-client/
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: {{ .Values.greetingClient.serviceName }}
+            port:
+              number: {{ .Values.greetingClient.servicePort }}

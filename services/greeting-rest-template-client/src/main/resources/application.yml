@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: greeting-rest-template-client
+
+server:
+  port: 8080
+
+greeting:
+  service:
+    base-url: ${GREETING_SERVICE_BASE_URL:http://localhost:8080}
+    greeting-endpoint: /api/v1/greetings
+
+management:
+  server:
+    port: 9090
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Greeting service client application which handles greeting requests
+    version: 1.0.1

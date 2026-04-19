@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+management:
+  server:
+    port: 9090
+
+logging:
+  level:
+    web: debug

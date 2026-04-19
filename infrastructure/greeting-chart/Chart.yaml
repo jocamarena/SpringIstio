@@ -1,0 +1,5 @@
+apiVersion: v2
+name: greeting-chart
+description: Greeting service with Istio ingress, TLS via cert-manager, and mTLS
+version: 1.0.0
+appVersion: "1.0.1-SNAPSHOT"

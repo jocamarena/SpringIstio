@@ -1,0 +1,18 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: greeting-allow-mesh-and-gateway
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.greetingService.name }}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/aks-istio-ingress/sa/*"
+    - from:
+        - source:
+            namespaces:
+              - "default"

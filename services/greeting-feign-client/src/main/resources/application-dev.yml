@@ -1,0 +1,27 @@
+server:
+  port: 8082
+  error:
+    include-message: always
+    include-stacktrace: always
+
+management:
+  server:
+    port: 9092
+
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
+    username: ${ORACLE_USERNAME}
+    password: ${ORACLE_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: SPRING_MEMORIES
+        dialect: org.hibernate.dialect.OracleDialect
+
+logging:
+  level:
+    web: debug

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.greetingClient.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.greetingClient.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.greetingClient.name }}
+    spec:
+      containers:
+        - name: greeting-rest-template-client
+          image: {{ .Values.registry }}/{{ .Values.greetingClient.image }}:{{ .Values.greetingClient.tag }}
+          ports:
+            - containerPort: {{ .Values.greetingClient.containerPort }}
+            - containerPort: {{ .Values.greetingClient.managementPort }}
+          env:
+            - name: GREETING_SERVICE_URL
+              value: "http://{{ .Values.greetingService.serviceName }}:{{ .Values.greetingService.servicePort }}"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: {{ .Values.greetingClient.managementPort }}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: {{ .Values.greetingClient.managementPort }}
+            initialDelaySeconds: 30
+            periodSeconds: 15

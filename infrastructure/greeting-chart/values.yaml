@@ -1,0 +1,41 @@
+# Container registry
+registry: jcamarena.azurecr.io
+
+# Greeting service
+greetingService:
+  name: greeting-service-dep
+  image: greetings/greeting-service
+  tag: 1.0.1-SNAPSHOT
+  containerPort: 8080
+  managementPort: 9090
+  servicePort: 8083
+  serviceName: greeting-service
+
+# Greeting REST template client
+greetingClient:
+  name: greeting-rest-template-client-dep
+  image: greetings/greeting-rest-template-client
+  tag: 1.0.1-SNAPSHOT
+  containerPort: 8080
+  managementPort: 9090
+  servicePort: 8084
+  serviceName: greeting-rest-template-client
+
+# Istio gateway and virtual service
+istio:
+  gateway:
+    name: greeting-gateway
+    ingressSelector: aks-istio-ingressgateway-external
+  domain: jcamarena-test.com
+
+# TLS / cert-manager
+tls:
+  secretName: my-app-tls-credential
+  certificateNamespace: aks-istio-ingress
+  issuerName: letsencrypt-dev
+  acmeEmail: jose.j.camarena@gmail.com
+  # These are set dynamically via --set in the install command
+  azureDNS:
+    resourceGroupName: ""
+    subscriptionID: ""
+    managedIdentityClientID: ""
